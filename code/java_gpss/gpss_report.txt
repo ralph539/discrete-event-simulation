@@ -1,0 +1,19 @@
+>>> warm-up: 10000 customers
+    clock = 12424.1034
+>>> measurement: 50000 customers
+    clock = 75058.7090
+
+=== Java GPSS-style M/M/1 reference run ===
+lambda = 0.8000   mu = 1.0000   c = 1
+Window length          = 62634.6056
+Customers finished     = 50000
+
+FACILITY  TELLER
+  utilisation rho      = 0.797761
+
+QUEUE     LINE
+  total entries        = 49990
+  max content          = 39
+  mean content   Lq    = 3.216612
+  mean wait      Wq    = 4.031228
+  mean sojourn    W    = 5.030865

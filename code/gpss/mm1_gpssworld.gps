@@ -1,0 +1,22 @@
+* M/M/1 model - GPSS World (Wolverine) syntax.
+* lambda = 0.8, mu = 1.0, single server, FIFO.
+
+        SIMULATE
+
+LAMBDA  EQU     1.25                    ; 1/lambda
+MU      EQU     1.00                    ; 1/mu
+
+        GENERATE  (Exponential(1, 0, LAMBDA))
+        QUEUE     LINE
+        SEIZE     TELLER
+        DEPART    LINE
+        ADVANCE   (Exponential(2, 0, MU))
+        RELEASE   TELLER
+        TERMINATE
+
+* From the command window:
+*   START 10000,NP       warm-up
+*   RESET                wipe stats
+*   START 50000          measurement
+
+        END

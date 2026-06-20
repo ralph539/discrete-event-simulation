@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Java
+*.class
+
+# R
+.Rhistory
+.RData
+
+# Generated DOE outputs
+code/doe/doe_results.csv
+code/doe/doe_anova.txt
+
+# OS
+.DS_Store

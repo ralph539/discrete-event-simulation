@@ -1,0 +1,21 @@
+* M/M/1 model - aGPSS syntax.
+* lambda = 0.8, mu = 1.0, single server, FIFO.
+
+        SIMULATE 1
+
+LAMBDA  EQU  1.25
+MU      EQU  1.00
+
+        GENERATE  Exponential(LAMBDA)
+        ARRIVE    LINE
+        SEIZE     TELLER
+        DEPART    LINE
+        ADVANCE   Exponential(MU)
+        RELEASE   TELLER
+        TERMINATE
+
+        START 10000          ; warm-up
+        RESET                ; wipe stats
+        START 50000          ; measurement
+
+        END

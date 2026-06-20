@@ -1,0 +1,33 @@
+* 2-stage HPC: scheduler (M/M/1) -> compute cluster (M/M/4).
+* lambda = 0.6, mu_sched = 4.0, mu_run = 0.5, c = 4.
+
+        SIMULATE
+
+LAM     EQU     1.6666667         ; 1/lambda
+MUS     EQU     0.25              ; 1/mu_sched
+MUR     EQU     2.0               ; 1/mu_run
+NODES   EQU     4
+
+CLUSTER STORAGE 4
+
+        GENERATE  (Exponential(1, 0, LAM))
+
+        QUEUE     SCHED_Q
+        SEIZE     DISPATCH
+        DEPART    SCHED_Q
+        ADVANCE   (Exponential(2, 0, MUS))
+        RELEASE   DISPATCH
+
+        QUEUE     COMPUTE_Q
+        ENTER     CLUSTER
+        DEPART    COMPUTE_Q
+        ADVANCE   (Exponential(3, 0, MUR))
+        LEAVE     CLUSTER
+
+        TERMINATE
+
+* From the command window:
+*   START 5000,NP
+*   RESET
+*   START 50000
+        END
